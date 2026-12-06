@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecco Art Hotel | Бутик-отель в Мытищах</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#C5A880',
+                            'gold-hover': '#B39368',
+                            dark: '#14171A',
+                            surface: '#1D2228',
+                            sand: '#F7F4EE',
+                            card: '#222831',
+                            muted: '#9CA3AF'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .art-gradient {
+            background: radial-gradient(circle at 80% 20%, rgba(197, 168, 128, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 10% 80%, rgba(197, 168, 128, 0.08) 0%, transparent 40%),
+                        #14171A;
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-100 font-sans antialiased selection:bg-brand-gold selection:text-brand-dark">
+
+    <!-- Concept Banner -->
+    <div class="bg-gradient-to-r from-stone-900 via-brand-card to-stone-900 border-b border-brand-gold/20 py-2.5 px-4 text-center text-xs tracking-wider uppercase text-brand-gold font-medium">
+        ✨ Концепт редизайна подготовлен специально для <span class="font-bold text-white underline decoration-brand-gold/60">Lecco Art Hotel (Отель Лекко)</span>
+    </div>
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-brand-dark/90 border-b border-white/5 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex flex-col group">
+                    <span class="font-serif text-2xl tracking-[0.2em] font-semibold text-white group-hover:text-brand-gold transition-colors uppercase">Lecco</span>
+                    <span class="text-[10px] tracking-[0.35em] text-brand-gold uppercase -mt-1 font-medium">Art Hotel • Мытищи</span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wide text-neutral-300">
+                    <a href="#about" class="hover:text-brand-gold transition-colors">Об отеле</a>
+                    <a href="#rooms" class="hover:text-brand-gold transition-colors">Номера</a>
+                    <a href="#restaurant" class="hover:text-brand-gold transition-colors">«Вивецца»</a>
+                    <a href="#spa" class="hover:text-brand-gold transition-colors">Сауна & Хаммам</a>
+                    <a href="#events" class="hover:text-brand-gold transition-colors">События & Свадьбы</a>
+                    <a href="#contacts" class="hover:text-brand-gold transition-colors">Контакты</a>
+                </nav>
+
+                <!-- Phone & CTA -->
+                <div class="hidden lg:flex items-center space-x-6">
+                    <a href="tel:+74957878545" class="text-right group">
+                        <div class="text-xs text-brand-gold font-medium tracking-wider">Круглосуточно</div>
+                        <div class="text-sm font-semibold text-white group-hover:text-brand-gold transition-colors">+7 (495) 787-85-45</div>
+                    </a>
+                    <a href="#booking-form" class="bg-brand-gold hover:bg-brand-gold-hover text-brand-dark font-medium px-5 py-2.5 rounded-sm transition-all shadow-lg shadow-brand-gold/10 hover:shadow-brand-gold/20 text-sm tracking-wide">
+                        Забронировать
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-neutral-300 hover:text-white focus:outline-none p-2">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-b border-white/10 bg-brand-surface px-4 pt-3 pb-6 space-y-3">
+            <a href="#about" class="block py-2 text-base text-neutral-300 hover:text-brand-gold">Об отеле</a>
+            <a href="#rooms" class="block py-2 text-base text-neutral-300 hover:text-brand-gold">Номера</a>
+            <a href="#restaurant" class="block py-2 text-base text-neutral-300 hover:text-brand-gold">Ресторан «Вивецца»</a>
+            <a href="#spa" class="block py-2 text-base text-neutral-300 hover:text-brand-gold">Спа & Хаммам</a>
+            <a href="#events" class="block py-2 text-base text-neutral-300 hover:text-brand-gold">Мероприятия</a>
+            <a href="#contacts" class="block py-2 text-base text-neutral-300 hover:text-brand-gold">Контакты</a>
+            <div class="pt-4 border-t border-white/10">
+                <p class="text-xs text-brand-gold mb-1">Прямое бронирование:</p>
+                <a href="tel:+74957878545" class="block font-semibold text-white text-base mb-3">+7 (495) 787-85-45</a>
+                <a href="#booking-form" class="block w-full text-center bg-brand-gold text-brand-dark py-2.5 rounded-sm font-semibold">
+                    Забронировать номер
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative art-gradient min-h-[85vh] flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 border-b border-white/5">
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <!-- Decorative Badge -->
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-brand-gold/30 bg-brand-gold/10 backdrop-blur-sm text-brand-gold text-xs font-medium tracking-widest uppercase mb-6">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse"></span>
+                Арт-пространство комфорта и гостеприимства
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal tracking-tight text-white leading-[1.1] mb-6">
+                Искусство элегантного отдыха <br>
+                <span class="italic font-normal text-brand-gold">в сердце Мытищ</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-base sm:text-lg lg:text-xl text-neutral-300 max-w-2xl mx-auto font-light leading-relaxed mb-10">
+                Уютный бутик-отель с авторскими интерьерами, гастрономическим рестораном «Вивецца», спа-комплексом с хаммамом и безупречным сервисом для деловых поездок и незабываемых свадеб.
+            </p>
+
+            <!-- CTA Actions -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                <a href="#booking-form" class="w-full sm:w-auto px-8 py-4 bg-brand-gold hover:bg-brand-gold-hover text-brand-dark font-medium rounded-sm shadow-xl transition-all tracking-wider uppercase text-sm">
+                    Подобрать номер
+                </a>
+                <a href="#restaurant" class="w-full sm:w-auto px-8 py-4 bg-transparent hover:bg-white/5 border border-white/20 hover:border-brand-gold text-white font-medium rounded-sm transition-all tracking-wider uppercase text-sm">
+                    Ресторан & Банкеты
+                </a>
+            </div>
+
+            <!-- Quick Booking Bar Widget -->
+            <div class="w-full max-w-4xl mx-auto bg-brand-card/90 backdrop-blur-md p-4 sm:p-6 rounded-md border border-white/10 shadow-2xl text-left">
+                <form id="hero-quick-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-brand-gold mb-1.5 font-medium">Заезд</label>
+                        <input type="date" value="2025-05-15" class="w-full bg-brand-dark/80 border border-white/10 rounded px-3 py-2 text-sm text-neutral-200 focus:outline-none focus:border-brand-gold">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-brand-gold mb-1.5 font-medium">Выезд</label>
+                        <input type="date" value="2025-05-17" class="w-full bg-brand-dark/80 border border-white/10 rounded px-3 py-2 text-sm text-neutral-200 focus:outline-none focus:border-brand-gold">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-brand-gold mb-1.5 font-medium">Гости и категория</label>
+                        <select class="w-full bg-brand-dark/80 border border-white/10 rounded px-3 py-2 text-sm text-neutral-200 focus:outline-none focus:border-brand-gold">
+                            <option>1 гость (Стандарт)</option>
+                            <option selected>2 гостя (Джуниор сюит)</option>
+                            <option>2 гостя (Люкс)</option>
+                            <option>Свадебный спецпакет</option>
+                        </select>
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full bg-brand-gold hover:bg-brand-gold-hover text-brand-dark py-2.5 rounded font-semibold text-sm transition-all">
+                            Проверить места
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Highlights / USP -->
+    <section class="py-16 bg-brand-surface/40 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Highlight 1 -->
+                <div class="flex items-start space-x-4 p-4 rounded-lg bg-white/[0.02] border border-white/5 hover:border-brand-gold/30 transition-all">
+                    <div class="p-3 bg-brand-gold/10 rounded-sm text-brand-gold shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-serif text-lg text-white font-semibold mb-1">Арт-концепция</h4>
+                        <p class="text-xs text-neutral-400 leading-relaxed">Индивидуальный итальянский стиль номеров и коллекция живописи в холлах.</p>
+                    </div>
+                </div>
+
+                <!-- Highlight 2 -->
+                <div class="flex items-start space-x-4 p-4 rounded-lg bg-white/[0.02] border border-white/5 hover:border-brand-gold/30 transition-all">
+                    <div class="p-3 bg-brand-gold/10 rounded-sm text-brand-gold shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-serif text-lg text-white font-semibold mb-1">Ресторан «Вивецца»</h4>
+                        <p class="text-xs text-neutral-400 leading-relaxed">Европейская кухня, сытные завтраки «шведский стол» и лобби-бар 24/7.</p>
+                    </div>
+                </div>
+
+                <!-- Highlight 3 -->
+                <div class="flex items-start space-x-4 p-4 rounded-lg bg-white/[0.02] border border-white/5 hover:border-brand-gold/30 transition-all">
+                    <div class="p-3 bg-brand-gold/10 rounded-sm text-brand-gold shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-serif text-lg text-white font-semibold mb-1">Спа, сауна & хаммам</h4>
+                        <p class="text-xs text-neutral-400 leading-relaxed">Приватный оазис релаксации, прогрева и восстановления после рабочего дня.</p>
+                    </div>
+                </div>
+
+                <!-- Highlight 4 -->
+                <div class="flex items-start space-x-4 p-4 rounded-lg bg-white/[0.02] border border-white/5 hover:border-brand-gold/30 transition-all">
+                    <div class="p-3 bg-brand-gold/10 rounded-sm text-brand-gold shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-serif text-lg text-white font-semibold mb-1">MICE & Свадьбы</h4>
+                        <p class="text-xs text-neutral-400 leading-relaxed">Оснащенный конференц-зал и роскошные локации для фотосессий и свадебных сборов.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-brand-gold">О концепции Lecco</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-light text-white leading-tight">
+                        Гармония тихого уюта и европейского гостеприимства
+                    </h2>
+                    <p class="text-neutral-300 font-light leading-relaxed">
+                        <strong class="text-white font-medium">Lecco Art Hotel</strong> — это первый тематический арт-отель в Мытищах, названный в честь живописного итальянского города Лекко на берегу озера Комо.
+                    </p>
+                    <p class="text-neutral-400 font-light leading-relaxed">
+                        Мы создали пространство, где каждая деталь интерьера вдохновляет: спокойная камерная атмосфера, живописные картины, мягкое приглушенное освещение и ненавязчивый сервис высочайшего класса. Отель равно идеален как для деловых визитов в Москву и Подмосковье, так и для романтических уикендов.
+                    </p>
+                    
+                    <div class="pt-4 grid grid-cols-3 gap-6 border-t border-white/10 text-center sm:text-left">
+                        <div>
+                            <span class="block font-serif text-3xl sm:text-4xl text-brand-gold">35+</span>
+                            <span class="text-xs text-neutral-400 uppercase tracking-wider">Комфортных номеров</span>
+                        </div>
+                        <div>
+                            <span class="block font-serif text-3xl sm:text-4xl text-brand-gold">100%</span>
+                            <span class="text-xs text-neutral-400 uppercase tracking-wider">Забота о госте</span>
+                        </div>
+                        <div>
+                            <span class="block font-serif text-3xl sm:text-4xl text-brand-gold">24/7</span>
+                            <span class="text-xs text-neutral-400 uppercase tracking-wider">Консьерж-сервис</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Element / Card Composition -->
+                <div class="lg:col-span-6">
+                    <div class="relative bg-gradient-to-tr from-brand-card to-brand-surface p-8 sm:p-10 rounded-xl border border-brand-gold/20 shadow-2xl">
+                        <div class="absolute -top-3 -right-3 w-24 h-24 bg-brand-gold/10 rounded-full blur-xl"></div>
+                        <div class="space-y-6">
+                            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                                <span class="text-xs text-brand-gold uppercase tracking-widest">Атмосфера Лекко</span>
+                                <span class="text-xs text-neutral-400 font-mono">Мытищи, Лётная, 32</span>
+                            </div>
+                            <blockquote class="font-serif italic text-xl sm:text-2xl text-neutral-200 font-normal leading-snug">
+                                «Здесь перестает спешить время. От чашки утреннего эспрессо в лобби до вечернего отдыха в турецком хаммаме — всё создано для глубокого восстановления.»
+                            </blockquote>
+                            <div class="pt-4 flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-brand-gold/20 border border-brand-gold flex items-center justify-center font-serif text-brand-gold font-bold text-lg">
+                                    L
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Команда Lecco Art Hotel</p>
+                                    <p class="text-xs text-neutral-400">Ваш дом вдали от суеты столицы</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section (Rooms & Experience) -->
+    <section id="rooms" class="py-20 bg-brand-surface/30 border-t border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-semibold uppercase tracking-widest text-brand-gold">Размещение & Услуги</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-light text-white mt-2 mb-4">
+                    Категории номеров и сервисы
+                </h2>
+                <p class="text-neutral-400 font-light text-sm sm:text-base">
+                    Продуманные пространства с ортопедическими матрасами, климат-контролем, рабочими зонами и скоростным Wi-Fi для безупречного сна и продуктивной работы.
+                </p>
+            </div>
+
+            <!-- Grid of Rooms & Services -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Room 1: Standard -->
+                <div class="bg-brand-card rounded-lg overflow-hidden border border-white/10 hover:border-brand-gold/40 transition-all duration-300 flex flex-col justify-between group">
+                    <div class="p-6 sm:p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-mono text-brand-gold uppercase tracking-wider px-2 py-1 bg-brand-gold/10 rounded">Классика</span>
+                            <span class="text-xs text-neutral-400">от 20 м²</span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-white font-medium group-hover:text-brand-gold transition-colors mb-2">Номер «Стандарт»</h3>
+                        <p class="text-neutral-400 text-sm font-light mb-6">
+                            Лаконичный и уютный номер с двуспальной или раздельными кроватями. Оснащен рабочей зоной, Smart TV, мини-баром и сейфом.
+                        </p>
+                        <ul class="text-xs text-neutral-300 space-y-2 mb-6">
+                            <li class="flex items-center gap-2">
+                                <span class="text-brand-gold">✓</span> Wi-Fi, кондиционер, фен
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-brand-gold">✓</span> Косметические принадлежности
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-brand-gold">✓</span> Чайная станция и вода
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-brand-dark/50 border-t border-white/5 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-neutral-400 block">Стоимость от</span>
+                            <span class="font-serif text-xl text-white font-semibold">3 800 ₽ <span class="text-xs text-neutral-400 font-sans font-normal">/ ночь</span></span>
+                        </div>
+                        <a href="#booking-form" class="text-xs tracking-wider uppercase font-semibold text-brand-gold hover:text-white transition-colors">
+                            Выбрать →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Room 2: Junior Suite -->
+                <div class="bg-brand-card rounded-lg overflow-hidden border-2 border-brand-gold/40 hover:border-brand-gold transition-all duration-300 flex flex-col justify-between group relative shadow-xl">
+                    <div class="absolute top-0 right-0 bg-brand-gold text-brand-dark text-[10px] uppercase font-bold tracking-widest px-3 py-1 rounded-bl">
+                        Хит бронирования
+                    </div>
+                    <div class="p-6 sm:p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-mono text-brand-gold uppercase tracking-wider px-2 py-1 bg-brand-gold/10 rounded">Комфорт+</span>
+                            <span class="text-xs text-neutral-400">от 32 м²</span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-white font-medium group-hover:text-brand-gold transition-colors mb-2">«Джуниор сюит»</h3>
+                        <p class="text-neutral-400 text-sm font-light mb-6">
+                            Просторный полулюкс с визуальным зонированием спальни и зоны отдыха с мягким диваном. Отличный выбор для длительного проживания.
+                        </p>
+                        <ul class="text-xs text-neutral-300 space-y-2 mb-6">
+                            <li class="flex items-center gap-2">
+                                <span class="text-brand-gold">✓</span> Кровать King-Size + диванная зона
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-brand-gold">✓</span> Халаты и махровые тапочки
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-brand-gold">✓</span> Капсульная кофемашина
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-brand-dark/50 border-t border-white/5 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-neutral-400 block">Стоимость от</span>
+                            <span class="font-serif text-xl text-white font-semibold">5 400 ₽ <span class="text-xs text-neutral-400 font-sans font-normal">/ ночь</span></span>
+                        </div>
+                        <a href="#booking-form" class="text-xs tracking-wider uppercase font-semibold text-brand-gold hover:text-white transition-colors">
+                            Выбрать →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Room 3: Suite (Люкс) -->
+                <div class="bg-brand-card rounded-lg overflow-hidden border border-white/10 hover:border-brand-gold/40 transition-all duration-300 flex flex-col justify-between group">
+                    <div class="p-6 sm:p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-mono text-brand-gold uppercase tracking-wider px-2 py-1 bg-brand-gold/10 rounded">Премиум</span>
+                            <span class="text-xs text-neutral-400">от 45 м²</span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-white font-medium group-hover:text-brand-gold transition-colors mb-2">Номер «Люкс»</h3>
+                        <p class="text-neutral-400 text-sm font-light mb-6">
+                            Двухкомнатный представительский номер с гостиной и спальней. Роскошная ванная комната, идеальная для молодоженов и VIP-гостей.
+                        </p>
+                        <ul class="text-xs text-neutral-300 space-y-2 mb-6">
+                            <li class="flex items-center gap-2">
+                                <span class="text-brand-gold">✓</span> Две изолированные комнаты
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-brand-gold">✓</span> Ванна с гидромассажем / джакузи
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-brand-gold">✓</span> Индивидуальное обслуживание
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-brand-dark/50 border-t border-white/5 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-neutral-400 block">Стоимость от</span>
+                            <span class="font-serif text-xl text-white font-semibold">7 500 ₽ <span class="text-xs text-neutral-400 font-sans font-normal">/ ночь</span></span>
+                        </div>
+                        <a href="#booking-form" class="text-xs tracking-wider uppercase font-semibold text-brand-gold hover:text-white transition-colors">
+                            Выбрать →
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Gastronomy & Spa Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+            
+            <!-- Restaurant Vivezza -->
+            <div id="restaurant" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-6 order-2 lg:order-1">
+                    <div class="p-8 sm:p-10 rounded-xl bg-gradient-to-br from-brand-surface to-brand-card border border-brand-gold/20 relative">
+                        <div class="text-brand-gold font-serif text-6xl opacity-20 absolute top-4 right-6">🍴</div>
+                        <span class="text-xs uppercase font-semibold tracking-widest text-brand-gold mb-2 block">Гастрономия</span>
+                        <h3 class="font-serif text-3xl sm:text-4xl text-white mb-4">Ресторан «Вивецца» & Лобби-бар</h3>
+                        <p class="text-neutral-300 font-light text-sm sm:text-base leading-relaxed mb-6">
+                            Сердце гастрономической жизни отеля. Утром здесь накрываются аппетитные сытные завтраки для гостей, днём проходят деловые ланчи, а вечером — романтические ужины при свечах.
+                        </p>
+                        <div class="space-y-3 mb-8">
+                            <div class="flex items-center gap-3 text-sm text-neutral-300">
+                                <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+                                <span>Европейская и авторская кухня от шеф-повара</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-neutral-300">
+                                <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+                                <span>Банкетный зал для свадеб и юбилеев до 60 гостей</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-neutral-300">
+                                <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+                                <span>Лобби-бар с картой авторских коктейлей и элитного чая</span>
+                            </div>
+                        </div>
+                        <a href="#booking-form" class="inline-block px-6 py-3 border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-dark transition-all text-xs uppercase tracking-widest font-semibold rounded-sm">
+                            Забронировать столик / Банкет
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 order-1 lg:order-2 space-y-4">
+                    <div class="border-l-2 border-brand-gold pl-6 py-2">
+                        <span class="text-xs text-neutral-400 uppercase tracking-widest">Атмосфера вкуса</span>
+                        <h4 class="font-serif text-2xl sm:text-3xl text-white mt-1">«Вивецца» — торжество вкуса и праздничной эстетики</h4>
+                    </div>
+                    <p class="text-neutral-400 font-light leading-relaxed">
+                        Специально для свадебных торжеств команда ресторана разрабатывает персональное меню, организует горку шампанского и праздничный торт, а внимательный персонал заботится о комфорте каждого гостя.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Spa & Hammam -->
+            <div id="spa" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="border-l-2 border-brand-gold pl-6 py-2">
+                        <span class="text-xs text-neutral-400 uppercase tracking-widest">Гармония тела и души</span>
+                        <h4 class="font-serif text-2xl sm:text-3xl text-white mt-1">Спа-зона: Финская сауна и восточный хаммам</h4>
+                    </div>
+                    <p class="text-neutral-400 font-light leading-relaxed">
+                        После напряженных деловых встреч или прогулок по городу подарите себе полноценный релакс. Спа-комплекс доступен для индивидуального бронирования, гарантируя полное уединение.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <div class="p-8 sm:p-10 rounded-xl bg-gradient-to-br from-brand-surface to-brand-card border border-brand-gold/20 relative">
+                        <div class="text-brand-gold font-serif text-6xl opacity-20 absolute top-4 right-6">♨️</div>
+                        <span class="text-xs uppercase font-semibold tracking-widest text-brand-gold mb-2 block">Оздоровление</span>
+                        <h3 class="font-serif text-3xl sm:text-4xl text-white mb-4">Приватный СПА-отдых</h3>
+                        <p class="text-neutral-300 font-light text-sm sm:text-base leading-relaxed mb-6">
+                            Мягкий влажный пар турецкого хаммама снимет усталость, а сухой жар финской сауны восстановит тонус мышц.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 mb-8">
+                            <div class="bg-brand-dark/60 p-3 rounded border border-white/5">
+                                <div class="text-brand-gold font-serif text-lg">Хаммам</div>
+                                <div class="text-xs text-neutral-400">Мраморные плиты, аромапар</div>
+                            </div>
+                            <div class="bg-brand-dark/60 p-3 rounded border border-white/5">
+                                <div class="text-brand-gold font-serif text-lg">Сауна</div>
+                                <div class="text-xs text-neutral-400">Натуральное кедровое дерево</div>
+                            </div>
+                        </div>
+                        <a href="#booking-form" class="inline-block px-6 py-3 border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-dark transition-all text-xs uppercase tracking-widest font-semibold rounded-sm">
+                            Забронировать спа-сеанс
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Events & Weddings Section -->
+    <section id="events" class="py-20 bg-brand-surface/40 border-t border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-semibold uppercase tracking-widest text-brand-gold">События любого масштаба</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-light text-white mt-2 mb-4">
+                    Конференции, свадьбы & фотосессии
+                </h2>
+                <p class="text-neutral-400 font-light text-sm sm:text-base">
+                    Отель Lecco предлагает полный комплекс услуг для продуктивной бизнес-работы и красивейших праздников.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Conference Card -->
+                <div class="bg-brand-card p-8 rounded-lg border border-white/10 relative hover:border-brand-gold/40 transition-all">
+                    <div class="text-brand-gold mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13v-1m4 1v-3m4 3V8M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-2">Современный конференц-зал</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                        Проведение семинаров, презентаций и тренингов. Зал оснащен проектором, акустической системой, экраном и флипчартом. Возможна организация кофе-брейков и комплексных обедов в ресторане.
+                    </p>
+                    <div class="flex items-center justify-between text-xs text-neutral-300 pt-4 border-t border-white/5">
+                        <span>Вместимость: до 50 персон</span>
+                        <span class="text-brand-gold font-medium">Оборудование включено</span>
+                    </div>
+                </div>
+
+                <!-- Wedding Card -->
+                <div class="bg-brand-card p-8 rounded-lg border border-white/10 relative hover:border-brand-gold/40 transition-all">
+                    <div class="text-brand-gold mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-2">Свадьба мечты & Сборы невесты</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                        Интерьеры арт-отеля — потрясающая локация для свадебных фотосессий «Утро невесты». При заказе банкета в ресторане «Вивецца» молодоженам предоставляются специальные тарифы и комплименты в номер.
+                    </p>
+                    <div class="flex items-center justify-between text-xs text-neutral-300 pt-4 border-t border-white/5">
+                        <span>Спецпакет: Номер + Спа + Фото</span>
+                        <span class="text-brand-gold font-medium">Подарок молодоженам</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form / Contact Section -->
+    <section id="booking-form" class="py-24 relative art-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left: Contacts & Info -->
+                <div id="contacts" class="lg:col-span-5 space-y-6">
+                    <span class="text-xs uppercase font-semibold tracking-widest text-brand-gold">Прямая связь</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-light text-white leading-tight">
+                        Забронируйте отдых по лучшей цене
+                    </h2>
+                    <p class="text-neutral-400 font-light text-sm sm:text-base leading-relaxed">
+                        Оставьте заявку на бронирование номера, спа или проведение мероприятия. Наш менеджер перезвонит в течение 10 минут для подтверждения деталей.
+                    </p>
+
+                    <!-- Contact Details Box -->
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center text-brand-gold shrink-0">
+                                📍
+                            </div>
+                            <div>
+                                <h4 class="text-xs uppercase font-semibold text-brand-gold tracking-wider">Адрес отеля</h4>
+                                <p class="text-sm text-neutral-200">г. Мытищи, Лётная улица, д. 32</p>
+                                <span class="text-xs text-neutral-400">Удобный подъезд, собственная парковка для гостей</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center text-brand-gold shrink-0">
+                                📞
+                            </div>
+                            <div>
+                                <h4 class="text-xs uppercase font-semibold text-brand-gold tracking-wider">Телефоны отдела бронирования</h4>
+                                <a href="tel:+74957878545" class="block text-sm font-semibold text-white hover:text-brand-gold transition-colors">+7 (495) 787-85-45</a>
+                                <a href="tel:+79647634297" class="block text-sm font-semibold text-white hover:text-brand-gold transition-colors">+7 (964) 763-42-97</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center text-brand-gold shrink-0">
+                                ✉️
+                            </div>
+                            <div>
+                                <h4 class="text-xs uppercase font-semibold text-brand-gold tracking-wider">Электронная почта</h4>
+                                <a href="mailto:reservations@lecco-hotel.ru" class="text-sm text-neutral-200 hover:text-brand-gold transition-colors">reservations@lecco-hotel.ru</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Form -->
+                <div class="lg:col-span-7">
+                    <div class="bg-brand-card p-8 sm:p-10 rounded-xl border border-white/10 shadow-2xl relative">
+                        <h3 class="font-serif text-2xl sm:text-3xl text-white mb-2">Форма бронирования</h3>
+                        <p class="text-xs text-neutral-400 mb-6">Гарантия лучшей цены при бронировании через официальный сайт</p>
+
+                        <form id="main-contact-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-1">Ваше имя</label>
+                                    <input type="text" required placeholder="Константин" class="w-full bg-brand-dark/90 border border-white/15 rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
+                                </div>
+                                <div>
+                                    <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-1">Телефон для связи</label>
+                                    <input type="tel" required placeholder="+7 (___) ___-__-__" class="w-full bg-brand-dark/90 border border-white/15 rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-1">Услуга / Категория</label>
+                                    <select class="w-full bg-brand-dark/90 border border-white/15 rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
+                                        <option>Номер «Стандарт»</option>
+                                        <option>Номер «Джуниор сюит»</option>
+                                        <option>Номер «Люкс»</option>
+                                        <option>Сауна и хаммам (СПА)</option>
+                                        <option>Банкет в ресторане «Вивецца»</option>
+                                        <option>Аренда конференц-зала</option>
+                                        <option>Свадебная фотосессия</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-1">Желаемая дата</label>
+                                    <input type="date" class="w-full bg-brand-dark/90 border border-white/15 rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-1">Пожелания или комментарий</label>
+                                <textarea rows="3" placeholder="Укажите количество гостей, время заезда или особые пожелания..." class="w-full bg-brand-dark/90 border border-white/15 rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold"></textarea>
+                            </div>
+
+                            <div class="flex items-center gap-2 pt-1">
+                                <input type="checkbox" id="policy" required class="accent-brand-gold rounded">
+                                <label for="policy" class="text-[11px] text-neutral-400">
+                                    Согласен(на) на обработку персональных данных в соответствии с политикой отеля
+                                </label>
+                            </div>
+
+                            <button type="submit" class="w-full bg-brand-gold hover:bg-brand-gold-hover text-brand-dark font-semibold py-3.5 rounded transition-all uppercase tracking-wider text-sm mt-4 shadow-lg shadow-brand-gold/20">
+                                Отправить заявку на бронь
+                            </button>
+                        </form>
+
+                        <div id="form-success" class="hidden mt-4 p-4 rounded bg-emerald-900/40 border border-emerald-500/50 text-emerald-200 text-sm text-center">
+                            Благодарим за обращение! Ваша заявка принята. Администратор отеля свяжется с вами в течение нескольких минут.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark border-t border-white/10 py-12 text-sm text-neutral-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+                <!-- Col 1 -->
+                <div class="space-y-3">
+                    <span class="font-serif text-2xl tracking-[0.2em] font-semibold text-white uppercase block">Lecco</span>
+                    <p class="text-xs text-neutral-400 leading-relaxed">
+                        Уютный арт-отель в Мытищах с рестораном европейской кухни, спа-зоной и конференц-залом.
+                    </p>
+                    <p class="text-xs text-brand-gold">
+                        Мытищи, Лётная улица, 32
+                    </p>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h5 class="text-xs uppercase font-bold text-white tracking-widest mb-4">Навигация</h5>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#about" class="hover:text-brand-gold transition-colors">Об отеле</a></li>
+                        <li><a href="#rooms" class="hover:text-brand-gold transition-colors">Номерной фонд</a></li>
+                        <li><a href="#restaurant" class="hover:text-brand-gold transition-colors">Ресторан «Вивецца»</a></li>
+                        <li><a href="#spa" class="hover:text-brand-gold transition-colors">Сауна и хаммам</a></li>
+                        <li><a href="#events" class="hover:text-brand-gold transition-colors">Свадьбы & Конференции</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h5 class="text-xs uppercase font-bold text-white tracking-widest mb-4">Бронирование</h5>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="tel:+74957878545" class="hover:text-brand-gold transition-colors">+7 (495) 787-85-45</a></li>
+                        <li><a href="tel:+79647634297" class="hover:text-brand-gold transition-colors">+7 (964) 763-42-97</a></li>
+                        <li><a href="mailto:reservations@lecco-hotel.ru" class="hover:text-brand-gold transition-colors">reservations@lecco-hotel.ru</a></li>
+                        <li class="pt-2 text-[11px] text-neutral-500">Служба приема и размещения: 24/7</li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div>
+                    <h5 class="text-xs uppercase font-bold text-white tracking-widest mb-4">О концепте</h5>
+                    <p class="text-xs text-neutral-400 leading-relaxed mb-3">
+                        Демонстрационный концепт нового визуального стиля Lecco Art Hotel. Разработано для демонстрации премиального позиционирования отеля.
+                    </p>
+                    <span class="inline-block text-[11px] px-2 py-1 bg-white/5 border border-white/10 rounded text-neutral-300">
+                        Официальный статус: Бутик-отель
+                    </span>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-4">
+                <div>
+                    © 2025 Lecco Art Hotel (Отель Лекко). Все права защищены.
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-neutral-400 transition-colors">Политика конфиденциальности</a>
+                    <a href="#" class="hover:text-neutral-400 transition-colors">Правила проживания</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on click link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Form handling simulation
+        const contactForm = document.getElementById('main-contact-form');
+        const successNotice = document.getElementById('form-success');
+        const quickForm = document.getElementById('hero-quick-form');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                contactForm.classList.add('opacity-40', 'pointer-events-none');
+                successNotice.classList.remove('hidden');
+            });
+        }
+
+        if (quickForm) {
+            quickForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                document.getElementById('booking-form').scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+    </script>
+</body>
+</html>
